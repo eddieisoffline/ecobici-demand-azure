@@ -1,0 +1,32 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+# Datos locales (CSV y fotos GBFS reales en data/samples/, lake local en data/lake/):
+# nunca se suben (ver "Datos, licencia y atribución" en el README).
+data/
+.env
+# Azure Functions: configuración local con valores de cada equipo
+functions/local.settings.json
+# Guías locales para asistentes de IA: se conservan en disco, no se publican
+CLAUDE.md
+PLAN.md
+# Paquetes de la Function y wheel del job (tools/package_function.py, pip wheel)
+build/
+dist/
+# Reporte de Power BI con datos importados: solo se versiona la plantilla .pbit.
+*.pbix
+# Proyecto PBIP: tampoco se versiona (.pbi/cache.abf guarda los datos importados).
+*.pbip
+powerbi/*.Report/
+powerbi/*.SemanticModel/
+# Terraform: el estado, la caché de proveedores y las variables locales no se versionan
+# (sí se versiona .terraform.lock.hcl)
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+tfplan
+tfplan-*
+*.tfplan

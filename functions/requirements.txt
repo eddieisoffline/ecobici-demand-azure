@@ -1,0 +1,8 @@
+# Dependencias de la Function (Python 3.13, plan Flex Consumption, compilación remota).
+# El paquete ecobici (src/ecobici) no se instala desde aquí: tools/package_function.py lo
+# copia al paquete de despliegue (docs/infra.md).
+azure-functions>=2.3
+azure-identity>=1.26
+azure-storage-file-datalake>=12.26
+# Proyección de la lista en vivo (ecobici.risk); la misma serie mayor que DBR 18 LTS.
+numpy>=2.1,<3

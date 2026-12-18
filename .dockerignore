@@ -1,0 +1,5 @@
+# La imagen de Spark solo necesita la sesión compartida y su script de preparación.
+# Todo lo demás (data/ con CSV de hasta 96 MB, .venv, .git) queda fuera del contexto.
+*
+!docker/spark/
+!spark_jobs/

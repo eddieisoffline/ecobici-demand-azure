@@ -1,0 +1,12 @@
+# Copiar a terraform.tfvars (no se versiona) y llenar antes del apply.
+subscription_id = "00000000-0000-0000-0000-000000000000"
+# gh api repos/<dueño>/<repo>/actions/oidc/customization/sub --jq .sub_claim_prefix
+github_subject_prefix = "repo:<dueño>@<id>/<repo>@<id>"
+# location      = "canadacentral"   # permitida por Azure for Students y con serverless
+# gbfs_schedule = "0 */15 * * * *"  # después del primer mes
+
+# Presupuesto de Cost Management (encendido en el despliegue del 2026-11-03):
+# enable_cost_budget = true
+# alert_emails       = ["tu-correo@ejemplo.com"]
+# budget_start_date  = "2026-12-01T00:00:00Z" # día 1 del mes en curso al aplicar
+# budget_amount      = 5                      # en la moneda de facturación

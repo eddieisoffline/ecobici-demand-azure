@@ -1,0 +1,246 @@
+{
+  "last_updated": 1792109560,
+  "ttl": 10,
+  "data": {
+    "stations": [
+      {
+        "station_id": "7",
+        "external_id": "6563d263-2342-46e3-8983-461e68d2d615",
+        "name": "CE-483 Colegio Salesiano - Marina Nacional",
+        "short_name": "483",
+        "lat": 19.44304,
+        "lon": -99.17759,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "10",
+        "external_id": "ae1c2b82-7148-41c2-acd1-d9280241f87e",
+        "name": "CE-438 Adolfo Prieto-José María Olloqui",
+        "short_name": "438",
+        "lat": 19.36473,
+        "lon": -99.174447,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "15",
+        "external_id": "2f3047ad-7725-4d23-9e59-3b98aeee9f3d",
+        "name": "CE-094 Lic. Verdad-Moneda",
+        "short_name": "094",
+        "lat": 19.433766,
+        "lon": -99.130918,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "62",
+        "external_id": "e7f38a9a-1be2-4e4e-9634-11088af4b034",
+        "name": "CE-306 Dakota-Minnesota",
+        "short_name": "306",
+        "lat": 19.393699,
+        "lon": -99.175664,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 35,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "78",
+        "external_id": "93b437ec-ff3f-4347-b5c9-dbbd4310602a",
+        "name": "CE-300 Providencia -Luz Saviñón",
+        "short_name": "300",
+        "lat": 19.393228574754442,
+        "lon": -99.16839435702059,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "94",
+        "external_id": "2b7cd0d8-4082-4878-9f47-8107f89d465d",
+        "name": "CE-447 Agustín Melgar-Zamora",
+        "short_name": "447",
+        "lat": 19.418879,
+        "lon": -99.176854,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 27,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "99",
+        "external_id": "cf710fa9-1df7-4226-94af-6c8aca830f0a",
+        "name": "CE-100 20 de Noviembre-Mesones",
+        "short_name": "100",
+        "lat": 19.428485,
+        "lon": -99.1338,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "100",
+        "external_id": "7c9106aa-73d6-4a70-9d37-d646d3053cfe",
+        "name": "CE-105 San Jerónimo-5 de Febrero",
+        "short_name": "105",
+        "lat": 19.426755,
+        "lon": -99.135014,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 23,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "104",
+        "external_id": "b76512f0-9000-4800-8eda-83edd1ab21d2",
+        "name": "CE-107-108 Tolsa-Balderas",
+        "short_name": "107-108",
+        "lat": 19.427305,
+        "lon": -99.149533,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 59,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "184",
+        "external_id": "3de3a1dc-569d-44cf-887b-6c7a29150ab3",
+        "name": "CE-030 Hamburgo - Amberes",
+        "short_name": "030",
+        "lat": 19.426099760030304,
+        "lon": -99.16493654251099,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 36,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "290",
+        "external_id": "90bbf53e-6cbb-4024-924c-4168f9f43350",
+        "name": "CE-258 Circuito Interior-Juan Escutia",
+        "short_name": "258",
+        "lat": 19.4165298,
+        "lon": -99.1790435,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 33,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "298",
+        "external_id": "2f8cd96a-34f6-493b-821d-743fc98e856f",
+        "name": "CE-028 Toledo- Tokio",
+        "short_name": "028",
+        "lat": 19.423664,
+        "lon": -99.172568,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 35,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "565",
+        "external_id": "6cbf3c73-fd03-427b-8f0a-2aa25f136d62",
+        "name": "CE-530  Membrillo - Cda. Nueces",
+        "short_name": "530",
+        "lat": 19.4645,
+        "lon": -99.16948,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 27,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      },
+      {
+        "station_id": "626",
+        "external_id": "0d1c60f1-03ca-4f3a-87e0-22e71eb6fd24",
+        "name": "CE-699 San Gregorio - Felipe Carrillo Puerto",
+        "short_name": "699",
+        "lat": 19.346895,
+        "lon": -99.163868,
+        "rental_methods": [
+          "CREDITCARD",
+          "KEY"
+        ],
+        "capacity": 19,
+        "electric_bike_surcharge_waiver": false,
+        "is_charging": false,
+        "eightd_has_key_dispenser": false,
+        "has_kiosk": true
+      }
+    ]
+  }
+}

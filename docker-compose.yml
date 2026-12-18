@@ -1,0 +1,23 @@
+# Entorno Spark + Delta para pruebas (docs/entorno.md).
+#   docker compose build spark
+#   docker compose run --rm spark                                  # toda la suite
+#   docker compose run --rm spark python -m pytest -q -m spark     # solo Spark
+#   docker compose run --rm spark python -m spark_jobs.silver      # silver desde data/lake (docs/silver.md)
+#   docker compose run --rm spark python -m spark_jobs.gold        # gold desde silver (docs/gold.md)
+services:
+  spark:
+    build:
+      context: .
+      dockerfile: docker/spark/Dockerfile
+    image: ecobici-spark:local
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    network_mode: none # las pruebas no usan red; los jars de Delta ya están en la imagen
+    # Sin red, el nombre aleatorio del contenedor no está en /etc/hosts y Java no puede
+    # resolver el host local (UnknownHostException). "localhost" sí resuelve a 127.0.0.1.
+    hostname: localhost
+    environment:
+      SPARK_LOCAL_IP: 127.0.0.1
+      PYTHONPATH: /workspace/src # para python -m spark_jobs.silver (pytest ya lo toma de pyproject)
+    command: ["python", "-m", "pytest", "-q", "-p", "no:cacheprovider"]

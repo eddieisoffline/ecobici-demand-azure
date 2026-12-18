@@ -1,0 +1,53 @@
+name: Despliegue de la Function
+
+# Despliega la Azure Function (functions/ + src/ecobici) con OIDC, solo desde main y solo
+# después de que el CI pasa (docs/infra.md). Solo corre con la variable de repositorio
+# AZURE_DEPLOY = true, una vez aplicado infra/terraform/azure.
+#
+# workflow_run corre con acceso a los secrets aunque el CI venga de un pull request, y
+# `branches` compara el nombre de la rama de origen: la rama main de un fork también puede
+# pasar. Por eso el job exige que el CI venga de un push a este mismo repositorio.
+
+on:
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write # token OIDC para azure/login
+  contents: read
+
+jobs:
+  function:
+    if: >-
+      vars.AZURE_DEPLOY == 'true' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_repository.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      # function_app.py, host.json, requirements.txt y una copia de src/ecobici.
+      - run: python tools/package_function.py dist/function
+      # Identidad id-<prefijo>-github (infra/terraform/azure/github.tf): la credencial federada
+      # solo confía en refs/heads/main. Los valores no son secretos, pero van como
+      # secrets para que no salgan en los registros; igual que el nombre de la Function.
+      - uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      # Flex Consumption: compilación remota con requirements.txt (Oryx).
+      - uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ secrets.AZURE_FUNCTIONAPP_NAME }}
+          package: dist/function
+          remote-build: true

@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecobici-demand-azure"
+# Sube con cada wheel nueva: no está verificado si serverless reutiliza un entorno con la
+# misma ruta de wheel (docs/despliegue.md).
+version = "0.1.13"
+description = "Pronóstico de demanda e inventario de bicicletas por estación en ECOBICI (CDMX): viajes históricos y feed GBFS en vivo, lakehouse en Azure y riesgo de desabasto"
+readme = "README.md"
+requires-python = ">=3.12"
+keywords = ["ECOBICI", "GBFS", "CDMX", "Azure", "Databricks", "Delta Lake", "pronóstico"]
+dependencies = []
+
+[project.scripts]
+ecobici = "ecobici.cli:main"
+# Entradas de las tareas del job de Databricks (python_wheel_task, docs/infra.md).
+ecobici-silver = "spark_jobs.silver:main"
+ecobici-gold = "spark_jobs.gold:main"
+ecobici-forecast = "spark_jobs.forecast:main"
+ecobici-risk = "spark_jobs.risk:main"
+ecobici-contracts = "spark_jobs.contracts:main"
+ecobici-export = "spark_jobs.export:main"
+# Prueba de humo antes del primer job en serverless (docs/despliegue.md).
+ecobici-smoke = "spark_jobs.smoke:main"
+
+[project.optional-dependencies]
+azure = ["azure-storage-file-datalake>=12.26", "azure-identity>=1.26"]
+# Para probar functions/function_app.py. La línea 2.x exige Python 3.13+ (la Function corre
+# en 3.13); en 3.12 (Databricks, contenedor de Spark) no se instala y esas pruebas se saltan.
+functions = ["azure-functions>=2.3; python_version >= '3.13'"]
+# Normalización de viajes con pandas (ecobici.trips.read_trips). Mismas versiones que
+# Databricks Runtime 18 LTS; deben coincidir con los ARG de docker/spark/Dockerfile.
+trips = ["pandas==2.2.3", "numpy==2.1.3"]
+# Pronóstico (ecobici.forecasting, spark_jobs.forecast). Mismas versiones que Databricks
+# Runtime 18 LTS ML; el runtime estándar no trae statsmodels y el job lo instala como
+# librería. pyarrow lo pide applyInPandas. Deben coincidir con docker/spark/Dockerfile.
+forecast = ["statsmodels==0.14.4", "scipy==1.15.3", "pyarrow==21.0.0"]
+# Versiones fijas, alineadas con Databricks Runtime 18 LTS (ver docs/entorno.md).
+# Deben coincidir con los ARG de docker/spark/Dockerfile (lo revisa tests/test_entorno.py).
+spark = ["pyspark==4.1.1", "delta-spark==4.3.1"]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+# La wheel lleva el paquete puro (src/ecobici) y los jobs de Spark (spark_jobs/), que corren
+# en Databricks como python_wheel_task.
+[tool.setuptools]
+package-dir = { "" = "src", "spark_jobs" = "spark_jobs" }
+packages = ["ecobici", "spark_jobs"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+markers = ["spark: requiere Spark + Delta; corre en el contenedor (docker compose run --rm spark)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["data"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

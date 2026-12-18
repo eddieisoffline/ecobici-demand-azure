@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Permisos mínimos; el despliegue con OIDC vive aparte, en deploy.yml.
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # 3.13 = Python de la Azure Function. El 3.12 de Databricks lo cubre el job spark.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e ".[dev,azure,functions,trips,forecast]"
+      - run: ruff check .
+      # Las pruebas de Spark se saltan aquí (sin ECOBICI_SPARK); corren en el job spark.
+      - run: pytest -q
+
+  spark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose build spark
+      # Suite completa dentro del contenedor (Java 21, Spark 4.1.1, Delta 4.3.1), sin red.
+      - run: docker compose run --rm spark
+
+  # Infraestructura escrita, no aplicada (docs/infra.md): formato y validación de los dos stacks
+  # de Terraform, sin credenciales ni backend, y la sintaxis del script de apagado.
+  infra:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "1.16.4"
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive infra/terraform
+      - run: terraform -chdir=infra/terraform/azure init -backend=false -input=false
+      - run: terraform -chdir=infra/terraform/azure validate
+      - run: terraform -chdir=infra/terraform/databricks init -backend=false -input=false
+      - run: terraform -chdir=infra/terraform/databricks validate
+      - name: Sintaxis de scripts/apagar_todo.ps1
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            "$PWD/scripts/apagar_todo.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { Write-Error $_.ToString() }; exit 1 }

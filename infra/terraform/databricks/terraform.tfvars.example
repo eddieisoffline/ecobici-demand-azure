@@ -1,0 +1,10 @@
+# Copiar a terraform.tfvars (no se versiona). Los cuatro primeros salen de
+# `terraform -chdir=infra/terraform/azure output`.
+workspace_url       = "https://adb-0000000000000000.0.azuredatabricks.net"
+workspace_id        = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ecobici/providers/Microsoft.Databricks/workspaces/dbw-ecobici"
+access_connector_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-ecobici/providers/Microsoft.Databricks/accessConnectors/dbac-ecobici"
+lake_account_name   = "stecobicilakexxxxx"
+wheel_path          = "../../../dist/ecobici_demand_azure-0.1.13-py3-none-any.whl"
+alert_emails        = ["tu-correo@ejemplo.com"]
+# databricks_account_id = "00000000-0000-0000-0000-000000000000" # consola de cuenta; crea el presupuesto
+# job_paused        = false # al terminar el backfill
